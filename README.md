@@ -50,7 +50,9 @@ Set-TimeZone -Id "Argentina Standard Time"
 
 **Por qué el DNS apunta a 127.0.0.1:** el controlador de dominio también va a ser el servidor DNS del dominio. Active Directory depende del DNS para que los equipos encuentren al controlador, así que el servidor se consulta a sí mismo.
 
-**Evidencia:** `evidencias/fase1-ipconfig.png` (nombre DC01, IP 192.168.50.10, DNS 127.0.0.1).
+**Evidencia:** nombre DC01, IP 192.168.50.10 y DNS 127.0.0.1.
+
+![ipconfig de DC01](evidencias/fase1-ipconfig.png)
 
 **Problemas y solución**
 - *Ctrl+Alt+Supr lo capturaba el equipo anfitrión:* en VirtualBox se usa Ctrl derecho + Supr.
@@ -92,9 +94,22 @@ Get-ADDomainController | Select-Object HostName, IPv4Address, IsGlobalCatalog
 | Catálogo global | Sí |
 
 **Evidencia**
-- `evidencias/fase2-dominio-powershell.png` y `evidencias/fase2-controlador-powershell.png`: dominio y controlador verificados por PowerShell.
-- `evidencias/fase2-server-manager-adds.png` y `evidencias/fase2-server-manager-dns.png`: roles AD DS y DNS en el Administrador del servidor.
-- `evidencias/fase2-usuarios-y-equipos.png`: consola "Usuarios y equipos de Active Directory" con el dominio.
+
+Dominio y controlador verificados por PowerShell:
+
+![Get-ADDomain](evidencias/fase2-dominio-powershell.png)
+
+![Get-ADDomainController](evidencias/fase2-controlador-powershell.png)
+
+Roles AD DS y DNS en el Administrador del servidor:
+
+![AD DS en el Administrador del servidor](evidencias/fase2-server-manager-adds.png)
+
+![DNS en el Administrador del servidor](evidencias/fase2-server-manager-dns.png)
+
+Consola "Usuarios y equipos de Active Directory" con el dominio:
+
+![Usuarios y equipos de Active Directory](evidencias/fase2-usuarios-y-equipos.png)
 
 **Conceptos clave**
 - **Bosque / dominio:** el bosque es el límite de seguridad de AD; `gonzalolab.local` es su primer (y único) dominio.
